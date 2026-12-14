@@ -9,8 +9,7 @@ use zbus::{Connection, Proxy};
 use crate::{
     error::{
         Result as IWDResult,
-        network::ConnectError,
-        station::{DisconnectError, ScanError, StationDiagnosticsError},
+        station::{ConnectHiddenError, DisconnectError, ScanError, StationDiagnosticsError},
     },
     hidden_network::HiddenNetwork,
     iwd_interface::{IwdInterface, iwd_interface_impl},
@@ -110,7 +109,7 @@ impl Station {
             .collect())
     }
 
-    pub async fn connect_hidden_network(&self, ssid: String) -> IWDResult<(), ConnectError> {
+    pub async fn connect_hidden_network(&self, ssid: String) -> IWDResult<(), ConnectHiddenError> {
         self.proxy
             .call_method("ConnectHiddenNetwork", &(ssid))
             .await?;
